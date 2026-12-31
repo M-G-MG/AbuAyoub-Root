@@ -105,6 +105,15 @@
     return-void
 .end method
 
+.method public openUpdate(Landroid/view/View;)V
+    .locals 2
+    new-instance v0, Landroid/content/Intent;
+    const-class v1, Ld7/root/UpdateActivity;
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    return-void
+.end method
+
 .method public final a()V
     .locals 2
 
@@ -694,6 +703,11 @@
     .line 280
     .line 281
     .line 282
+    new-instance v0, Ld7/root/UpdateChecker;
+    invoke-direct {v0, p0}, Ld7/root/UpdateChecker;-><init>(Landroid/app/Activity;)V
+    new-instance v1, Ljava/lang/Thread;
+    invoke-direct {v1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
     return-void
 .end method
 

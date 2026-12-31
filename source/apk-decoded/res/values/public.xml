@@ -41,4 +41,5 @@
     <public type="xml" name="preferences" id="0x7f080000" />
     <public type="layout" name="activity_debloat" id="0x7f040006" />
     <public type="layout" name="activity_kernel" id="0x7f040007" />
+    <public type="layout" name="activity_update" id="0x7f040008" />
 </resources>

@@ -16,6 +16,7 @@
         <activity android:name="d7.root.SimulatorActivity" android:parentActivityName="d7.root.MainActivity"/>
         <activity android:name="d7.root.DebloatActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:parentActivityName="d7.root.MainActivity"/>
         <activity android:name="d7.root.KernelActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:parentActivityName="d7.root.MainActivity"/>
+        <activity android:name="d7.root.UpdateActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:parentActivityName="d7.root.MainActivity"/>
         <receiver android:directBootAware="true" android:enabled="false" android:exported="false" android:name="d7.root.BootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>

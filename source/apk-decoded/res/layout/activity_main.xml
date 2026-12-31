@@ -11,6 +11,9 @@
     <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="5.0">
         <Button android:onClick="openKernel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="تثبيت الكيرنل" android:layout_weight="4.0" />
     </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="5.0">
+        <Button android:onClick="openUpdate" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="تحديث التطبيق" android:layout_weight="4.0" />
+    </LinearLayout>
     <TextView android:textSize="11.0sp" android:textColor="#f44336" android:gravity="center" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="استخدام هذا التطبيق على مسؤوليتك" />
     <ScrollView android:id="@id/outputScroll" android:paddingTop="8.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
         <TextView android:textSize="11.0sp" android:textColor="?android:textColorPrimary" android:id="@id/outputView" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:fontFamily="monospace" />
