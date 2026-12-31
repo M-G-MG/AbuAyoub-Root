@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:id="@id/logScroll" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <TextView android:textSize="13.0sp" android:textColor="?android:textColorPrimary" android:id="@id/logText" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="2.0dp" android:textIsSelectable="true" android:fontFamily="monospace" />
+    </ScrollView>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/btnShare" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="مشاركة" android:layout_weight="1.0" android:layout_marginEnd="8.0dp" />
+        <Button android:id="@id/btnCopy" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="نسخ الكل" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
+    </LinearLayout>
+</LinearLayout>

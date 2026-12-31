@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/ic_log" android:id="@id/action_log_viewer" android:title="سجل العمليات" android:showAsAction="always" />
+    <item android:icon="@drawable/ic_soft_reboot" android:id="@id/action_soft_reboot" android:title="إعادة تشغيل ناعمة" android:showAsAction="always" />
+    <item android:icon="@drawable/ic_settings" android:id="@id/action_settings" android:title="الإعدادات" android:showAsAction="always" />
+</menu>

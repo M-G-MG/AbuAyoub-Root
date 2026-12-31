@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <id name="action_log_viewer" />
+    <id name="action_settings" />
+    <id name="action_soft_reboot" />
+    <id name="btnCopy" />
+    <id name="btnRun" />
+    <id name="btnShare" />
+    <id name="btnSimulate" />
+    <id name="developerCredit" />
+    <id name="iconApp" />
+    <id name="labelApp" />
+    <id name="linkSimulator" />
+    <id name="logScroll" />
+    <id name="logText" />
+    <id name="outputScroll" />
+    <id name="outputView" />
+    <id name="rootLayout" />
+    <id name="settingsContainer" />
+    <id name="simOutputScroll" />
+    <id name="simOutputView" />
+    <id name="spinnerSuManager" />
+</resources>

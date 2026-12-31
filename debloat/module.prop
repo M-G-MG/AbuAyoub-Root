@@ -1,0 +1,6 @@
+id=redmi_debloat
+name=Redmi A5 Debloat
+version=v1.0
+versionCode=1
+author=user
+description=Removes the selected apps for user 0 when you press Action. Nothing is removed on install or at boot.

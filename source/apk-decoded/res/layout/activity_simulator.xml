@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:weightSum="5.0">
+        <Button android:id="@id/btnSimulate" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Check Root Support" android:layout_weight="4.0" />
+    </LinearLayout>
+    <ScrollView android:id="@id/simOutputScroll" android:paddingTop="8.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+        <TextView android:textSize="11.0sp" android:textColor="?android:textColorPrimary" android:id="@id/simOutputView" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:fontFamily="monospace" />
+    </ScrollView>
+</LinearLayout>

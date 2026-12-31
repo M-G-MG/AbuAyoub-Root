@@ -1,0 +1,12 @@
+# أسرار التوقيع — لا تُرفع إطلاقاً
+signing-key/
+*.p12
+*.jks
+*.keystore
+password.txt
+*password*
+
+# مخرجات بناء apktool المؤقتة
+source/apk-decoded/build/
+source/apk-decoded/dist/
+*.bak

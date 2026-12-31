@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.D7RooT" parent="@android:style/Theme.Material">
+        <item name="android:colorBackground">#0a1628</item>
+        <item name="android:textColorPrimary">#e0e0e0</item>
+        <item name="android:buttonStyle">@style/Widget.D7RooT.Button</item>
+        <item name="android:windowBackground">#0a1628</item>
+        <item name="android:colorButtonNormal">@color/btn_background_color</item>
+        <item name="android:colorPrimary">#0a1628</item>
+        <item name="android:colorPrimaryDark">#060f1c</item>
+        <item name="android:colorAccent">#ff6b35</item>
+        <item name="android:statusBarColor">#060f1c</item>
+        <item name="android:navigationBarColor">#060f1c</item>
+        <item name="android:buttonCornerRadius">24.0dp</item>
+    </style>
+    <style name="Widget.D7RooT.Button" parent="@android:style/Widget.Material.Button">
+        <item name="android:textColor">@color/btn_text_color</item>
+    </style>
+</resources>

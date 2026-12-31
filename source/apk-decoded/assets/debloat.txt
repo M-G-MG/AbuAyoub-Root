@@ -1,0 +1,49 @@
+com.miui.msa.global|إعلانات MSA
+com.miui.analytics.go|Analytics
+com.miui.bugreport|Feedback
+com.miui.player|Mi Music
+com.miui.videoplayer|Mi Video
+com.miui.cleaner.go|Cleaner
+com.miui.theme.lite|Themes
+com.xiaomi.mipicks|GetApps
+com.xiaomi.glgm|Games
+com.xiaomi.discover|Discover
+com.xiaomi.scanner|Scanner
+com.mi.globalminusscreen|Minus Screen
+com.mi.AutoTest|AutoTest
+com.facebook.appmanager|FB App Manager
+com.facebook.services|FB Services
+com.facebook.system|FB System
+com.facebook.katana|Facebook App
+com.block.juggle|Block Blast!
+net.mbc.shahid|MBC Shahid
+com.tripledot.woodoku|Woodoku
+com.ordinaryjoy.woodblast|Wood Blast
+com.tripledot.solitaire|Solitaire
+com.google.android.apps.docs|Google Docs
+com.google.android.apps.tachyon|Google Meet
+com.google.android.apps.youtube.music|YouTube Music
+com.google.android.apps.wellbeing|Digital Wellbeing
+com.google.android.apps.subscriptions.red|Google One
+com.google.android.videos|Google TV
+com.google.android.feedback|Google Feedback
+com.google.android.printservice.recommendation|Print Service
+com.google.android.apps.safetyhub|Personal Safety
+com.google.android.marvin.talkback|TalkBack
+com.google.android.apps.photosgo|Gallery Go
+com.huaqin.factory|Factory Test
+com.silead.factorytest|Silead Test
+com.sprd.cameracalibration|Camera Calibration
+com.sprd.camta|Camera TA
+com.sprd.validationtools|Validation Tools
+com.sprd.logmanager|Sprd Log Manager
+com.bsp.logmanager|BSP Log Manager
+com.goodix.gftest|Goodix FP Test
+com.amazon.mShop.android.shopping|Amazon Shopping
+com.amazon.appmanager|Amazon App Manager
+com.alibaba.aliexpresshd|AliExpress
+com.einnovation.temu|Temu
+com.booking|Booking.com
+com.wego.android|Wego
+com.zhiliaoapp.musically|TikTok
+com.linkedin.android|LinkedIn

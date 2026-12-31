@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="d7.root" platformBuildVersionCode="37" platformBuildVersionName="17">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <application android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="Abu Ayoub" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.D7RooT">
+        <activity android:exported="true" android:name="d7.root.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="d7.root.SettingsActivity" android:parentActivityName="d7.root.MainActivity"/>
+        <activity android:name="d7.root.LogViewerActivity" android:parentActivityName="d7.root.MainActivity"/>
+        <activity android:name="d7.root.SimulatorActivity" android:parentActivityName="d7.root.MainActivity"/>
+        <activity android:name="d7.root.DebloatActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:parentActivityName="d7.root.MainActivity"/>
+        <activity android:name="d7.root.KernelActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode" android:parentActivityName="d7.root.MainActivity"/>
+        <receiver android:directBootAware="true" android:enabled="false" android:exported="false" android:name="d7.root.BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

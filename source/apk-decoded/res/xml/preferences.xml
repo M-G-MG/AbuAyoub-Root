@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreference android:title="التشغيل عند الإقلاع" android:key="boot_start" android:summary="تشغيل Abu Ayoub تلقائياً عند إقلاع الجهاز" />
+    <SwitchPreference android:title="إعادة تشغيل ناعمة" android:key="soft_reboot" android:summary="إعادة تشغيل ناعمة بعد عملية الروت" />
+    <SwitchPreference android:title="تعطيل وحدات KSU" android:key="disable_modules" android:summary="تعطيل جميع وحدات KernelSU عند الإقلاع" />
+    <SwitchPreference android:title="تسجيل العمليات" android:key="enable_log" android:summary="حفظ سجل كامل للعمليات والأخطاء في ملف" />
+    <PreferenceCategory android:title="تحديثات النظام">
+        <Preference android:title="إيقاف تحديثات النظام" android:key="disable_updates" android:summary="تعطيل خدمات التحديث في Google Play Services" />
+        <Preference android:title="استعادة تحديثات النظام" android:key="enable_updates" android:summary="إعادة تفعيل خدمات التحديث" />
+    </PreferenceCategory>
+</PreferenceScreen>
