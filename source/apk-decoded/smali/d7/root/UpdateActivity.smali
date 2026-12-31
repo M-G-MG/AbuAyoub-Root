@@ -14,6 +14,10 @@
 
 .field private installing:Z
 
+.field private needInstaller:Z
+
+.field private downloaded:Z
+
 
 # direct methods
 .method public constructor <init>()V
@@ -168,16 +172,6 @@
     move-result v4
     if-le v4, v0, :uptodate
     iput-boolean v3, p0, Ld7/root/UpdateActivity;->hasUpdate:Z
-    new-instance v1, Ljava/lang/StringBuilder;
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-    const-string v3, "\u064a\u062a\u0648\u0641\u0631 \u062a\u062d\u062f\u064a\u062b: \u0627\u0644\u0625\u0635\u062f\u0627\u0631 "
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    const-string v2, "\n\u0627\u0636\u063a\u0637 \"\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0622\u0646\"."
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    move-result-object v1
-    iput-object v1, p0, Ld7/root/UpdateActivity;->result:Ljava/lang/String;
     return-void
     :uptodate
     iput-boolean v1, p0, Ld7/root/UpdateActivity;->hasUpdate:Z
@@ -195,7 +189,10 @@
 .end method
 
 .method private installTask()V
-    .locals 9
+    .locals 10
+    const/4 v9, 0x0
+    iput-boolean v9, p0, Ld7/root/UpdateActivity;->needInstaller:Z
+    iput-boolean v9, p0, Ld7/root/UpdateActivity;->downloaded:Z
     new-instance v0, Ljava/lang/StringBuilder;
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
     :try_start_0
@@ -235,6 +232,8 @@
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
+    const/4 v1, 0x1
+    iput-boolean v1, p0, Ld7/root/UpdateActivity;->downloaded:Z
     new-instance v1, Ljava/lang/StringBuilder;
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
     const-string v2, "cp '"
@@ -267,8 +266,6 @@
     move-result-object v4
     if-eqz v4, :pld
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    const-string v5, "\n"
-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     goto :pl
     :pld
     invoke-virtual {v1}, Ljava/lang/Process;->waitFor()I
@@ -277,55 +274,60 @@
     goto :fin
     :err
     move-exception v1
-    invoke-virtual {v1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-    move-result-object v1
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     :fin
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v0
     const-string v1, "Success"
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-    move-result v1
-    if-eqz v1, :fail
+    move-result v0
+    if-eqz v0, :fail
     const-string v0, "[\u2713] \u062a\u0645 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0628\u0646\u062c\u0627\u062d. \u0623\u0639\u062f \u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642."
     iput-object v0, p0, Ld7/root/UpdateActivity;->result:Ljava/lang/String;
+    iput-boolean v9, p0, Ld7/root/UpdateActivity;->needInstaller:Z
     return-void
     :fail
-    new-instance v1, Ljava/lang/StringBuilder;
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-    const-string v2, "[x] \u0641\u0634\u0644 \u0627\u0644\u062a\u062b\u0628\u064a\u062a (\u064a\u062a\u0637\u0644\u0628 \u0631\u0648\u062a):\n"
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    move-result-object v0
+    iget-boolean v0, p0, Ld7/root/UpdateActivity;->downloaded:Z
+    if-eqz v0, :dlfail
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Ld7/root/UpdateActivity;->needInstaller:Z
+    return-void
+    :dlfail
+    const-string v0, "\u062a\u0639\u0630\u0651\u0631 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u062a\u062d\u062f\u064a\u062b. \u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a."
     iput-object v0, p0, Ld7/root/UpdateActivity;->result:Ljava/lang/String;
+    iput-boolean v9, p0, Ld7/root/UpdateActivity;->needInstaller:Z
+    return-void
+.end method
+
+.method private launchInstaller()V
+    .locals 4
+    const-string v0, "content://d7.root.apkprovider/update.apk"
+    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v0
+    new-instance v1, Landroid/content/Intent;
+    const-string v2, "android.intent.action.VIEW"
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    const-string v2, "application/vnd.android.package-archive"
+    invoke-virtual {v1, v0, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
+    const v2, 0x10000001
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    :try_start_0
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    iget-object v2, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
+    const-string v3, "\u062a\u0645 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u062a\u062d\u062f\u064a\u062b. \u0627\u0636\u063a\u0637 \"\u062a\u062b\u0628\u064a\u062a\" \u0644\u0625\u0643\u0645\u0627\u0644 \u0627\u0644\u062a\u062d\u062f\u064a\u062b."
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :e
+    return-void
+    :e
+    move-exception v0
+    iget-object v1, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
+    const-string v2, "\u062a\u0639\u0630\u0651\u0631 \u0641\u062a\u062d \u0634\u0627\u0634\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a."
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     return-void
 .end method
 
 
 # virtual methods
-.method public doUpdate(Landroid/view/View;)V
-    .locals 2
-    iget-boolean v0, p0, Ld7/root/UpdateActivity;->hasUpdate:Z
-    if-nez v0, :go
-    return-void
-    :go
-    const/4 v0, 0x1
-    iput-boolean v0, p0, Ld7/root/UpdateActivity;->installing:Z
-    const v0, 0x01020019
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-    move-result-object v0
-    const/4 v1, 0x0
-    invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
-    iget-object v0, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
-    const-string v1, "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0646\u0632\u064a\u0644 \u0648\u0627\u0644\u062a\u062b\u0628\u064a\u062a..."
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v0, Ljava/lang/Thread;
-    invoke-direct {v0, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-    return-void
-.end method
-
 .method public onCreate(Landroid/os/Bundle;)V
     .locals 2
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
@@ -340,11 +342,7 @@
     iput-object v0, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
     const-string v1, "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a..."
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    const v0, 0x01020019
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-    move-result-object v0
     const/4 v1, 0x0
-    invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
     iput-boolean v1, p0, Ld7/root/UpdateActivity;->installing:Z
     new-instance v0, Ljava/lang/Thread;
     invoke-direct {v0, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
@@ -369,21 +367,36 @@
     invoke-virtual {p0, p0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
     return-void
     :ui
+    iget-boolean v0, p0, Ld7/root/UpdateActivity;->installing:Z
+    if-eqz v0, :checked
+    iget-boolean v0, p0, Ld7/root/UpdateActivity;->needInstaller:Z
+    if-eqz v0, :showres
+    invoke-direct {p0}, Ld7/root/UpdateActivity;->launchInstaller()V
+    goto :reset
+    :showres
     iget-object v0, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
     iget-object v1, p0, Ld7/root/UpdateActivity;->result:Ljava/lang/String;
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    iget-boolean v0, p0, Ld7/root/UpdateActivity;->installing:Z
-    if-eqz v0, :setbtn
-    const/4 v0, 0x1
-    goto :apply
-    :setbtn
-    iget-boolean v0, p0, Ld7/root/UpdateActivity;->hasUpdate:Z
-    :apply
-    const v1, 0x01020019
-    invoke-virtual {p0, v1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-    move-result-object v1
-    invoke-virtual {v1, v0}, Landroid/view/View;->setEnabled(Z)V
+    :reset
     const/4 v0, 0x0
     iput-boolean v0, p0, Ld7/root/UpdateActivity;->installing:Z
+    iput-boolean v0, p0, Ld7/root/UpdateActivity;->needInstaller:Z
+    return-void
+    :checked
+    iget-boolean v0, p0, Ld7/root/UpdateActivity;->hasUpdate:Z
+    if-nez v0, :auto
+    iget-object v0, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
+    iget-object v1, p0, Ld7/root/UpdateActivity;->result:Ljava/lang/String;
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    return-void
+    :auto
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Ld7/root/UpdateActivity;->installing:Z
+    iget-object v0, p0, Ld7/root/UpdateActivity;->out:Landroid/widget/TextView;
+    const-string v1, "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0646\u0632\u064a\u0644 \u0648\u0627\u0644\u062a\u062b\u0628\u064a\u062a..."
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v0, Ljava/lang/Thread;
+    invoke-direct {v0, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
     return-void
 .end method

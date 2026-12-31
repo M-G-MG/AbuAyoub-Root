@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="Abu Ayoub" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.D7RooT">
         <activity android:exported="true" android:name="d7.root.MainActivity">
             <intent-filter>
@@ -23,5 +24,6 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
         </receiver>
+        <provider android:name="d7.root.ApkProvider" android:authorities="d7.root.apkprovider" android:exported="false" android:grantUriPermissions="true"/>
     </application>
 </manifest>

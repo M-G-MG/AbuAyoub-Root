@@ -105,15 +105,6 @@
     return-void
 .end method
 
-.method public openUpdate(Landroid/view/View;)V
-    .locals 2
-    new-instance v0, Landroid/content/Intent;
-    const-class v1, Ld7/root/UpdateActivity;
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
-    return-void
-.end method
-
 .method public final a()V
     .locals 2
 
