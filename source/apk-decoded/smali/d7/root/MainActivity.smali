@@ -660,40 +660,6 @@
     .line 262
     .line 263
     .line 264
-    const p1, 0x7f030007
-
-    .line 265
-    .line 266
-    .line 267
-    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    .line 268
-    .line 269
-    .line 270
-    move-result-object p1
-
-    .line 271
-    check-cast p1, Landroid/widget/TextView;
-
-    .line 272
-    .line 273
-    new-instance v0, Lh;
-
-    .line 274
-    .line 275
-    const/4 v1, 0x2
-
-    .line 276
-    invoke-direct {v0, p0, v1}, Lh;-><init>(Landroid/app/Activity;B)V
-
-    .line 277
-    .line 278
-    .line 279
-    invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 280
-    .line 281
-    .line 282
     new-instance v0, Ld7/root/UpdateChecker;
     invoke-direct {v0, p0}, Ld7/root/UpdateChecker;-><init>(Landroid/app/Activity;)V
     new-instance v1, Ljava/lang/Thread;
@@ -701,6 +667,7 @@
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
     invoke-static {p0}, Ld7/root/UpdateJobService;->schedule(Landroid/content/Context;)V
     invoke-static {p0}, Ld7/root/UpdateJobService;->requestNotif(Landroid/app/Activity;)V
+    invoke-static {p0}, Ld7/root/UpdateActivity;->showVersion(Landroid/app/Activity;)V
     return-void
 .end method
 

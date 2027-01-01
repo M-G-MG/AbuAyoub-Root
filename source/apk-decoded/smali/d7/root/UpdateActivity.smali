@@ -64,6 +64,33 @@
     return p0
 .end method
 
+.method public static showVersion(Landroid/app/Activity;)V
+    .locals 4
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+    move-result-object v0
+    const-string v1, "abuayoubver"
+    invoke-virtual {v0, v1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    move-result-object v0
+    if-eqz v0, :done
+    instance-of v1, v0, Landroid/widget/TextView;
+    if-eqz v1, :done
+    check-cast v0, Landroid/widget/TextView;
+    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "V"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p0}, Ld7/root/UpdateActivity;->current(Landroid/content/Context;)I
+    move-result v2
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :done
+    return-void
+.end method
+
 .method public static latest()[Ljava/lang/String;
     .locals 9
     :try_start_0
