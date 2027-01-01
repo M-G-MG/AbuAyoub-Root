@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="d7.root" platformBuildVersionCode="37" platformBuildVersionName="17">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application android:extractNativeLibs="true" android:icon="@mipmap/ic_launcher" android:label="Abu Ayoub" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.D7RooT">
         <activity android:exported="true" android:name="d7.root.MainActivity">
             <intent-filter>
@@ -25,5 +27,6 @@
             </intent-filter>
         </receiver>
         <provider android:name="d7.root.ApkProvider" android:authorities="d7.root.apkprovider" android:exported="false" android:grantUriPermissions="true"/>
+        <service android:name="d7.root.UpdateJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
     </application>
 </manifest>

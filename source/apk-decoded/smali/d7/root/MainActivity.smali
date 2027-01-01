@@ -699,6 +699,8 @@
     new-instance v1, Ljava/lang/Thread;
     invoke-direct {v1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
+    invoke-static {p0}, Ld7/root/UpdateJobService;->schedule(Landroid/content/Context;)V
+    invoke-static {p0}, Ld7/root/UpdateJobService;->requestNotif(Landroid/app/Activity;)V
     return-void
 .end method
 
