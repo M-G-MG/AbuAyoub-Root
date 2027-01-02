@@ -1128,6 +1128,10 @@
     .line 119
     :cond_13
     :goto_11
+    check-cast v0, Ld7/root/SimulatorActivity;
+
+    invoke-static {v0}, Ld7/root/DeepCheck;->check(Ld7/root/SimulatorActivity;)V
+
     new-instance v1, Lr;
 
     move/from16 v2, v16
